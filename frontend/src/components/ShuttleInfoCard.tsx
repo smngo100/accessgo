@@ -11,7 +11,7 @@ import { Checkbox } from "@/components/ui/checkbox";
 import { Button } from "@/components/ui/button";
 import { AlertPopup } from "@/components/AlertPopup";
 
-export function ShuttleInfoCard() {
+export function ShuttleInfoCard({ onBoard }: { onBoard: () => void }) {
   const navigate = useNavigate();
 
   const [status, setStatus] = useState<
@@ -87,7 +87,10 @@ export function ShuttleInfoCard() {
                   {(status === "arrived" || status === "boarded") && (
                     <Button
                       disabled={status === "boarded"}
-                      onClick={() => setStatus("boarded")}
+                      onClick={() => {
+                        setStatus("boarded");
+                        onBoard();
+                      }}
                     >
                       I have boarded
                     </Button>

@@ -7,19 +7,10 @@ import {
 } from "@/components/ui/map";
 
 const locations = [
-  {
-    id: 1,
-    name: "Empire State Building",
-    lng: -73.9857,
-    lat: 40.7484,
-  },
-  {
-    id: 2,
-    name: "Central Park",
-    lng: -73.9654,
-    lat: 40.7829,
-  },
-  { id: 3, name: "Times Square", lng: -73.9855, lat: 40.758 },
+  { id: 1, name: "City Hall", lng: -74.006, lat: 40.7128 },
+  { id: 2, name: "Empire State Building", lng: -73.9857, lat: 40.7484 },
+  { id: 3, name: "Grand Central Terminal", lng: -73.9772, lat: 40.7527 },
+  { id: 4, name: "Central Park", lng: -73.9654, lat: 40.7829 },
 ];
 
 export function MapMarkers() {
