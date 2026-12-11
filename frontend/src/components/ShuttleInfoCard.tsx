@@ -11,13 +11,19 @@ import { Checkbox } from "@/components/ui/checkbox";
 import { Button } from "@/components/ui/button";
 import { AlertPopup } from "@/components/AlertPopup";
 
-export function ShuttleInfoCard({ onBoard }: { onBoard: () => void }) {
+export function ShuttleInfoCard({
+  onBoard,
+  rampFailure = false,
+}: {
+  onBoard: () => void;
+  rampFailure?: boolean;
+}) {
   const navigate = useNavigate();
 
   const [status, setStatus] = useState<
     "idle" | "confirmed" | "arrived" | "boarded" | "destination" | "completed"
   >("idle");
-  const [open, setOpen] = useState(false);
+  const [open, setOpen] = useState(rampFailure);
 
   useEffect(() => {
     const next =
@@ -51,8 +57,8 @@ export function ShuttleInfoCard({ onBoard }: { onBoard: () => void }) {
               </AccordionTrigger>
               <AccordionContent>
                 <div className="row">
-                  <Checkbox checked={true} disabled />
-                  <p>Ramp available</p>
+                  <Checkbox checked={!rampFailure} disabled />
+                  <p>{rampFailure ? "Ramp unavailable" : "Ramp available"}</p>
                 </div>
                 <div className="row">
                   <Checkbox checked={true} disabled />
@@ -64,36 +70,48 @@ export function ShuttleInfoCard({ onBoard }: { onBoard: () => void }) {
                 </div>
 
                 <div className="btn-stack pt-4">
-                  {(status === "idle" || status === "confirmed") && (
-                    <>
+                  {!rampFailure &&
+                    (status === "idle" || status === "confirmed") && (
+                      <>
+                        <Button
+                          variant="secondary"
+                          onClick={() => setStatus("idle")}
+                        >
+                          Cancel Request
+                        </Button>
+                        <Button
+                          disabled={status === "confirmed"}
+                          onClick={() => {
+                            setStatus("confirmed");
+                            setOpen(true);
+                          }}
+                        >
+                          Confirm Request
+                        </Button>
+                      </>
+                    )}
+
+                  {(status === "arrived" || status === "boarded") &&
+                    !rampFailure && (
                       <Button
-                        variant="secondary"
-                        onClick={() => setStatus("idle")}
-                      >
-                        Cancel Request
-                      </Button>
-                      <Button
-                        disabled={status === "confirmed"}
+                        disabled={status === "boarded"}
                         onClick={() => {
-                          setStatus("confirmed");
-                          setOpen(true);
+                          setStatus("boarded");
+                          onBoard();
                         }}
                       >
-                        Confirm Request
+                        I have boarded
                       </Button>
-                    </>
-                  )}
+                    )}
 
-                  {(status === "arrived" || status === "boarded") && (
-                    <Button
-                      disabled={status === "boarded"}
-                      onClick={() => {
-                        setStatus("boarded");
-                        onBoard();
-                      }}
-                    >
-                      I have boarded
-                    </Button>
+                  {rampFailure && (
+                    <>
+                      <Button variant="outline" onClick={() => navigate("/")}>
+                        Cancel Ride
+                      </Button>
+                      <Button variant="outline">Report a Problem</Button>
+                      <Button>Request Help</Button>
+                    </>
                   )}
 
                   {status === "destination" && (
@@ -102,9 +120,11 @@ export function ShuttleInfoCard({ onBoard }: { onBoard: () => void }) {
                     </Button>
                   )}
 
-                  {status === "completed" && (
+                  {(rampFailure || status === "completed") && (
                     <div className="btn-stack">
-                      <div className="text-center">Trip complete</div>
+                      {!rampFailure && (
+                        <div className="text-center">Trip complete</div>
+                      )}
                       <Button
                         variant="outline"
                         className="border-3 border-dashed"
@@ -125,11 +145,13 @@ export function ShuttleInfoCard({ onBoard }: { onBoard: () => void }) {
         open={open}
         onOpenChange={setOpen}
         title={
-          status === "arrived"
-            ? "Shuttle 24 has arrived"
-            : status === "destination"
-              ? "Destination reached"
-              : "Request Confirmed"
+          rampFailure
+            ? "Do not board. The ramp did not deploy. Please choose another route above to request a ride."
+            : status === "arrived"
+              ? "Shuttle 24 has arrived"
+              : status === "destination"
+                ? "Destination reached"
+                : "Request Confirmed"
         }
       />
     </>
