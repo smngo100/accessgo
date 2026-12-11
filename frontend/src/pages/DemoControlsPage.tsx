@@ -29,10 +29,7 @@ export function DemoControlsPage() {
         </FieldSet>
       </FieldGroup>
       <div className="btn-stack">
-        <Button onClick={handleShuttleArrives}>
-          {" "}
-          Simulate shuttle arrives
-        </Button>
+        <Button onClick={handleShuttleArrives}> Simulate a full trip</Button>
         <Button onClick={handleRampFailure}> Simulate ramp failure</Button>
       </div>
     </div>

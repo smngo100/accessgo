@@ -8,7 +8,12 @@ function App() {
     <BrowserRouter>
       <Routes>
         <Route path="/" element={<DemoControlsPage />} />
+
+        {/* Simulate shuttle arrival */}
         <Route path="/requestedTrip" element={<RequestedTripPage />} />
+        <Route path="/confirmedRequest" element={<RequestedTripPage />} />
+
+        {/* Simulate ramp failure */}
         {/* <Route path="/rampFailure" element={<RampFailurePage />} /> */}
       </Routes>
     </BrowserRouter>
