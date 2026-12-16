@@ -1,0 +1,19 @@
+[build]
+  # The app (Vite + React + TypeScript, npm) lives in the frontend/ folder.
+  base = "frontend"
+  # Install from the lockfile first so the build tools (tsc, vite) are always
+  # present, even when the build runs without an automatic install step.
+  command = "npm ci && npm run build"
+  # Relative to the base directory: Vite writes the site to frontend/dist.
+  publish = "dist"
+
+[build.environment]
+  # react-router 8 requires Node >= 22.22; Vite 8 requires ^20.19 || >=22.12.
+  NODE_VERSION = "24"
+
+# Single-page app using client-side routing (BrowserRouter): serve index.html
+# for routes like /requestedTrip so direct visits and reloads don't 404.
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
